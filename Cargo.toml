@@ -1,0 +1,28 @@
+[package]
+name = "silver-sweep"
+version = "0.1.0"
+edition = "2021"
+description = "Silver Sweep is a small tool built in Rust for one job: Batch Renamer. Results go through Snapshot Poller, and nothing on disk changes until you tick the box or pass --apply. It opens in a browser window, also works from the terminal, has no dependencies and is covered by tests."
+license = "MIT"
+readme = "README.md"
+
+[lib]
+name = "silver_sweep"
+path = "src/lib.rs"
+
+[[bin]]
+name = "silver-sweep"
+path = "src/main.rs"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[profile.dev]
+opt-level = 2
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
+panic = "abort"

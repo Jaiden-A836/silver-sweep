@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Silver Sweep</title>
+<meta name="description" content="Silver Sweep is a small tool built in Rust for one job: Batch Renamer. Results go through Snapshot Poller, and nothing on disk changes until you tick the box or pass --apply. It opens in a browser window, also works from the terminal, has no dependencies and is covered by tests.">
+<style>
+:root { color-scheme: light dark; --accent: #2563eb; }
+body { margin: 0; font: 16px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; background: Canvas; color: CanvasText; }
+main { max-width: 760px; margin: 0 auto; padding: 40px 18px 80px; }
+h1 { font-size: 2.2rem; margin: 0 0 .4em; }
+h2 { margin-top: 2em; padding-bottom: .2em; border-bottom: 1px solid color-mix(in srgb, currentColor 20%, transparent); }
+a { color: var(--accent); }
+code { font: .9em ui-monospace, Menlo, Consolas, monospace; background: color-mix(in srgb, currentColor 10%, transparent); padding: .1em .35em; border-radius: 4px; }
+pre { background: color-mix(in srgb, currentColor 8%, transparent); padding: 14px; border-radius: 8px; overflow-x: auto; }
+pre code { background: none; padding: 0; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 6px 10px; border: 1px solid color-mix(in srgb, currentColor 20%, transparent); }
+</style>
+</head>
+<body>
+<main>
+<h1>Silver Sweep</h1>
+<p>Silver Sweep is a small tool built in Rust for one job: Batch Renamer. Results go through Snapshot Poller, and nothing on disk changes until you tick the box or pass --apply. It opens in a browser window, also works from the terminal, has no dependencies and is covered by tests.</p>
+<p><strong>Works on:</strong> Windows, macOS and Linux. <strong>Edition:</strong> Rust, browser window.</p>
+<h2>What it does</h2>
+<table>
+<tr><th>Part</th><th>Choice</th><th>What it does</th></tr>
+<tr><td>Job</td><td>Batch Renamer</td><td>Normalize file names with an optional prefix</td></tr>
+<tr><td>Output</td><td>Snapshot Poller</td><td>Compare directory state between ticks</td></tr>
+<tr><td>Theme</td><td>Ice Console</td><td>Accent colour #58BEF8</td></tr>
+</table>
+<h2>Use</h2>
+<p>You need <a href="https://rustup.rs">Rust</a>. Then, in this folder:</p>
+<pre><code>cargo run --release</code></pre>
+<p>Your browser opens the window. Pick a folder (or press &quot;Try a demo folder&quot;), then press the button to see what would happen. Nothing changes until you tick the box to change the files. If the browser does not open, copy the address printed in the terminal. Press <code>Ctrl+C</code> in the terminal to quit.</p>
+<p>For the terminal:</p>
+<pre><code>cargo run --release -- ./some-folder          # preview, changes nothing
+cargo run --release -- --apply ./some-folder  # carry out the changes</code></pre>
+<p>Run <code>cargo run --release -- --help</code> for every option.</p>
+<h2>Development</h2>
+<pre><code>cargo fmt --check
+cargo clippy --all-targets -- -D warnings
+cargo test</code></pre>
+<h2>License</h2>
+<p>MIT, see <a href="../LICENSE">LICENSE</a>.</p>
+</main>
+</body>
+</html>

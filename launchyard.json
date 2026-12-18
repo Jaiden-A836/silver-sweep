@@ -1,0 +1,74 @@
+{
+  "launchyard_version": "0.1.0",
+  "pack": "default",
+  "pack_version": "0.1.0",
+  "spec": {
+    "title": "Silver Sweep",
+    "slug": "silver-sweep",
+    "genre": "utility",
+    "seed": 383747077,
+    "os_target": "all",
+    "edition": "rust-web",
+    "language": "rust",
+    "components": {
+      "core": {
+        "slot": "core",
+        "id": "batch_renamer",
+        "name": "Batch Renamer",
+        "desc": "Normalize file names with an optional prefix"
+      },
+      "pipeline": {
+        "slot": "pipeline",
+        "id": "watch_poll",
+        "name": "Snapshot Poller",
+        "desc": "Compare directory state between ticks"
+      },
+      "style": {
+        "slot": "style",
+        "id": "compact",
+        "name": "Compact",
+        "desc": "Dense layout for people who like to see more",
+        "extra": {
+          "font": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+          "pad": "8px",
+          "radius": "6px",
+          "weight": "600"
+        }
+      },
+      "theme": {
+        "slot": "theme",
+        "id": "ice_console",
+        "name": "Ice Console",
+        "desc": "Cyan on midnight teal",
+        "extra": {
+          "accent": "#67E8F9",
+          "bg": "#0C1A24",
+          "danger": "#FDA4AF",
+          "text": "#DDF8FC"
+        }
+      }
+    },
+    "params": {
+      "hue_shift": 15,
+      "name_max": 41,
+      "notes_limit": 8,
+      "poll_ticks": 2,
+      "tone_shift": -3
+    },
+    "description": "Silver Sweep is a small tool built in Rust for one job: Batch Renamer. Results go through Snapshot Poller, and nothing on disk changes until you tick the box or pass --apply. It opens in a browser window, also works from the terminal, has no dependencies and is covered by tests."
+  },
+  "fingerprint": "59baae19ffd1b36cce96378643e8eb8d365bbdb2c1c3762f145bc8c04707f607",
+  "files": [
+    "Cargo.toml",
+    "src/lib.rs",
+    "src/main.rs",
+    "tests/cli.rs",
+    "README.md",
+    "src/gui.rs",
+    "src/app.rs",
+    "assets/index.html",
+    "tests/gui.rs",
+    ".github/workflows/ci.yml"
+  ],
+  "throwaway": false
+}
